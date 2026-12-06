@@ -1,6 +1,6 @@
 [package]
 name = "harvest-camel"
-version = "0.5.0"
+version = "0.6.0"
 edition = "2024"
 rust-version = "1.97"
 license = "MIT OR Apache-2.0"
@@ -13,9 +13,9 @@ categories = ["asynchronous", "network-programming"]
 [dependencies]
 autumn-harvest = "0.11.0"
 autumn-harvest-plugin = { version = "0.11.0", features = ["connectors"] }
-camel-api = "0.57"
-camel-component-api = "0.57"
-camel-core = "0.57"
+camel-api = "0.72"
+camel-component-api = "0.72"
+camel-core = "0.72"
 tokio = { version = "1", features = ["full"] }
 tower = { version = "0.5", features = ["util"] }
 async-trait = "0.1"
@@ -42,8 +42,8 @@ sqlite = ["dep:autumn-harvest-sqlite"]
 
 [dev-dependencies]
 autumn-harvest = { version = "0.11.0", features = ["testing"] }
-camel-builder = "0.57"
-camel-component-direct = "0.57"
+camel-builder = "0.72"
+camel-component-direct = "0.72"
 
 # With `test = true`, `cargo test` runs the test in the example.
 [[example]]
