@@ -1,0 +1,4 @@
+[alias]
+# Repository automation. Every CI step runs through it, for example
+# `cargo xtask ci`. `cargo xtask --help` lists each command.
+xtask = ["run", "--quiet", "--package", "xtask", "--"]

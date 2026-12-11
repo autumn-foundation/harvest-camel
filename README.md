@@ -415,14 +415,16 @@ the caps.
 
 ## Development
 
+Every CI step runs through `cargo xtask`, so a local run takes the same path.
+`cargo xtask --help` lists each command.
+
 ```sh
-cargo fmt --all --check
-cargo clippy --all-targets -- -D warnings
-cargo test                              # unit + camel-only integration tests
-cargo test --no-default-features --features sqlite   # the SQLite bridge, no server needed
+cargo xtask ci        # fmt, clippy on each feature set, then every test
+cargo xtask msrv      # check with the rust-version toolchain
 HARVEST_CAMEL_TEST_DATABASE_URL=postgres://postgres:postgres@localhost:5432/harvest_camel_test \
-  cargo test --all-features --test e2e_postgres --test e2e_external --test backend_parity \
-  --example order_flow   # applies the harvest schema on first use
+  cargo xtask test    # the Postgres e2e tests too; applies the harvest schema on first use
+HARVEST_CAMEL_TEST_DATABASE_URL=postgres://postgres:postgres@localhost:5432/harvest_camel_test \
+  cargo xtask example # run order_flow as a user does
 ```
 
 `e2e_external` runs a real harvest worker: a workflow parks on an external
