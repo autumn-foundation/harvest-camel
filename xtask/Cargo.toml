@@ -1,0 +1,13 @@
+[package]
+name = "xtask"
+description = "Repository automation for harvest-camel. Run it with `cargo xtask`."
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.97"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[dependencies]
+# smop: the scripting crate. `sh` runs cargo, `cli` parses the commands
+# and `env` reads the database URL.
+smop = { version = "0.4.0", default-features = false, features = ["sh", "cli", "env"] }

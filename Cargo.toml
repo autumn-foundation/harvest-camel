@@ -10,6 +10,10 @@ readme = "README.md"
 keywords = ["camel", "workflow", "integration", "durable", "eip"]
 categories = ["asynchronous", "network-programming"]
 
+[workspace]
+# The crate and its automation. `cargo xtask` runs the `xtask` member.
+members = [".", "xtask"]
+
 [dependencies]
 autumn-harvest = "0.11.0"
 autumn-harvest-plugin = { version = "0.11.0", features = ["connectors"] }
