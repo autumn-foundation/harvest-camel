@@ -569,6 +569,8 @@ fn dispatch(
             signal_name,
             signal_payload: mapped.payload,
             idempotency_key: Some(key),
+            // A connector message carries no verified tenant.
+            tenant: None,
         }) {
             Ok(outcome) if outcome.started_fresh || outcome.signal_delivered => {
                 DispatchOutcome::Dispatched {
