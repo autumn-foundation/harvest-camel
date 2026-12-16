@@ -1,6 +1,6 @@
 [package]
 name = "harvest-camel"
-version = "0.6.0"
+version = "0.7.0"
 edition = "2024"
 rust-version = "1.97"
 license = "MIT OR Apache-2.0"
@@ -15,8 +15,8 @@ categories = ["asynchronous", "network-programming"]
 members = [".", "xtask"]
 
 [dependencies]
-autumn-harvest = "0.11.0"
-autumn-harvest-plugin = { version = "0.11.0", features = ["connectors"] }
+autumn-harvest = "0.12.0"
+autumn-harvest-plugin = { version = "0.12.0", features = ["connectors"] }
 camel-api = "0.72"
 camel-component-api = "0.72"
 camel-core = "0.72"
@@ -34,8 +34,8 @@ diesel = { version = "2.4", features = ["postgres_backend", "uuid"], optional = 
 diesel-async = { version = "0.10", features = ["deadpool", "postgres"], optional = true }
 tokio-util = { version = "0.7", features = ["rt"], optional = true }
 uuid = { version = "1", features = ["v4"], optional = true }
-# The SQLite inbound bridge. The version matches autumn-harvest 0.11.0.
-autumn-harvest-sqlite = { version = "0.11.0", optional = true }
+# The SQLite inbound bridge. The version matches autumn-harvest 0.12.0.
+autumn-harvest-sqlite = { version = "0.12.0", optional = true }
 
 [features]
 default = ["postgres"]
@@ -45,7 +45,7 @@ postgres = ["dep:deadpool", "dep:diesel", "dep:diesel-async", "dep:tokio-util", 
 sqlite = ["dep:autumn-harvest-sqlite"]
 
 [dev-dependencies]
-autumn-harvest = { version = "0.11.0", features = ["testing"] }
+autumn-harvest = { version = "0.12.0", features = ["testing"] }
 camel-builder = "0.72"
 camel-component-direct = "0.72"
 

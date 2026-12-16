@@ -17,6 +17,7 @@ camel ↔ harvest compatibility matrix.
 
 | harvest-camel | autumn-harvest | rust-camel | MSRV |
 |---------------|----------------|------------|------|
+| 0.7           | 0.12           | 0.72       | 1.97 |
 | 0.6           | 0.11           | 0.72       | 1.97 |
 | 0.5           | 0.11           | 0.57       | 1.97 |
 | 0.4           | 0.10           | 0.57       | 1.97 |
@@ -350,7 +351,7 @@ Postgres server. It feeds an `autumn_harvest_sqlite::SqliteRuntime` that you
 own, so it fits a single-writer daemon.
 
 ```toml
-harvest-camel = { version = "0.4", default-features = false, features = ["sqlite"] }
+harvest-camel = { version = "0.7", default-features = false, features = ["sqlite"] }
 ```
 
 | Bridge | Postgres | SQLite |
